@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Digraphs are finite, with no loops or parallel arcs. Two opposite arcs between distinct vertices may both be present. A subdigraph may use any vertex subset and any subset of arcs on those vertices.",
+      "id": "strict-digraphs-and-subdigraphs",
+      "lean_fragment": "abbrev WangTianTarget.Arc (n : ℕ) := {p : Fin n × Fin n // p.1 ≠ p.2}\n\n/-- A vertex subset and an arbitrary arc subset, retaining isolated vertices. -/\nstructure WangTianTarget.Digraph (n : ℕ) where\n  vertices : Finset (Fin n)\n  arcs : Finset (WangTianTarget.Arc n)\n  endpoints : ∀ e ∈ arcs, e.val.1 ∈ vertices ∧ e.val.2 ∈ vertices",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A separator is a set of vertices whose deletion leaves a digraph that is not strongly connected or has exactly one vertex. A nonempty digraph is $k$-strongly connected when the minimum separator size is at least $k$.",
+      "id": "vertex-strong-connectivity",
+      "lean_fragment": "def WangTianTarget.Digraph.Separator {n : ℕ} (H : WangTianTarget.Digraph n) (S : Finset (Fin n)) : Prop :=\n  S ⊆ H.vertices ∧ (¬ (H.delete S).Strong ∨ (H.delete S).vertices.card = 1)\n\nnoncomputable def WangTianTarget.Digraph.separatorCards {n : ℕ} (H : WangTianTarget.Digraph n) : Finset ℕ := by\n  classical\n  exact ((H.vertices.powerset).filter H.Separator).image Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A digraph is $\\mathcal D_k$-saturated if it contains no member of $\\mathcal D_k$ as a subdigraph and adding any one missing arc creates such a subdigraph.",
+      "id": "saturation",
+      "lean_fragment": "def WangTianTarget.Forbidden {n : ℕ} (k : ℕ) (A : Finset (WangTianTarget.Arc n)) : Prop :=\n  ∃ H : WangTianTarget.Digraph n, H.arcs ⊆ A ∧ WangTianTarget.KStrong k H\n\ndef WangTianTarget.Free {n : ℕ} (k : ℕ) (A : Finset (WangTianTarget.Arc n)) : Prop := ¬ WangTianTarget.Forbidden k A\n\ndef WangTianTarget.Saturated {n : ℕ} (k : ℕ) (A : Finset (WangTianTarget.Arc n)) : Prop :=\n  WangTianTarget.Free k A ∧ ∀ e : WangTianTarget.Arc n, e ∉ A → WangTianTarget.Forbidden k (insert e A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\operatorname{ex}(n,\\mathcal D_k)$ be the maximum number of arcs attained by an $n$-vertex $\\mathcal D_k$-saturated digraph.",
+      "id": "attained-extremal-arc-count",
+      "lean_fragment": "noncomputable def WangTianTarget.extremum (k n : ℕ) (hk : 1 ≤ k) :\n    {m : ℕ // (∃ A : Finset (WangTianTarget.Arc n), WangTianTarget.Saturated k A ∧ A.card = m) ∧\n      ∀ B : Finset (WangTianTarget.Arc n), WangTianTarget.Saturated k B → B.card ≤ m} := by",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every positive integer $k$ there is a threshold $N=N(k)\\in\\mathbb N$ such that for every $n\\in\\mathbb N$ with $n\\ge N$ the following exact equality holds?",
+      "id": "eventual-quantifiers",
+      "lean_fragment": "∀ (k : ℕ) (hk : 1 ≤ k), ∃ N : ℕ, ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{ex}(n,\\mathcal D_k)=\\frac{3}{2}\\left(k-\\frac{4}{3}\\right)(n-k+1)+\\binom{n}{2}.$$",
+      "id": "printed-rational-equality",
+      "lean_fragment": "    ((WangTianTarget.extremum k n hk).val : ℚ) =\n      ((3 : ℚ) / 2) * ((k : ℚ) - (4 : ℚ) / 3) * ((n : ℚ) - (k : ℚ) + 1) +\n        (Nat.choose n 2 : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equality is evaluated in $\\mathbb Q$, with no rounding or congruence condition on $n$.",
+      "id": "unrestricted-rational-interpretation",
+      "lean_fragment": "  ∀ (k : ℕ) (hk : 1 ≤ k), ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ((WangTianTarget.extremum k n hk).val : ℚ) =\n      ((3 : ℚ) / 2) * ((k : ℚ) - (4 : ℚ) / 3) * ((n : ℚ) - (k : ℚ) + 1) +\n        (Nat.choose n 2 : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-74e3b2f561517cac4a62cd710d0279da9b4a3ef7",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes arbitrary subdigraphs, a certified minimum separator size and an attained maximum arc count. It states the full eventual equality over the rationals.",
+      "credit": "Qinglin Wang and Yingzhi Tian posed Conjecture 1. Their Lemma 2.1 settles the k = 1 maximum through its characterization of saturated digraphs, and Theorems 4.2 and 4.4 provide a construction and an upper bound for k ≥ 2. The pinned TrureTuring declaration refutes the unrestricted equality at k = 3.",
+      "motivation": "The conjecture asks for the exact maximum number of arcs in a finite digraph that is maximal under adding arcs while avoiding a k-vertex-strong subdigraph.",
+      "statement": "For a positive integer $k$, let $\\mathcal D_k$ be the family of $k$-strongly connected digraphs. A digraph is $\\mathcal D_k$-saturated if it contains no member of $\\mathcal D_k$ as a subdigraph and adding any one missing arc creates such a subdigraph. Let $\\operatorname{ex}(n,\\mathcal D_k)$ be the maximum number of arcs attained by an $n$-vertex $\\mathcal D_k$-saturated digraph.\n\nIs it true that for every positive integer $k$ there is a threshold $N=N(k)\\in\\mathbb N$ such that for every $n\\in\\mathbb N$ with $n\\ge N$ the following exact equality holds?\n\n$$\\operatorname{ex}(n,\\mathcal D_k)=\\frac{3}{2}\\left(k-\\frac{4}{3}\\right)(n-k+1)+\\binom{n}{2}.$$",
+      "title": "Wang–Tian Conjecture 1 on the exact saturation extremum for strongly connected digraphs"
+    },
+    "zh": {
+      "contribution": "Lean 刻画任意子图、能达到的最小分隔集大小，以及在饱和有向图中能达到的最大弧数。冻结命题用有理数表达对所有充分大阶数的精确等式。",
+      "credit": "Qinglin Wang 与 Yingzhi Tian 提出猜想 1。引理 2.1 刻画 k = 1 的饱和图，因而给出该情形的最大弧数。定理 4.2 和 4.4 分别给出 k ≥ 2 的构造和上界。TrureTuring 的固定声明在 k = 3 时否证不限制阶数同余类的等式。",
+      "motivation": "这道题要求确定有限有向图的最大弧数。宿主图须避免达到给定顶点强连通度的子图，且每加入一条缺失弧都会产生这样的子图。",
+      "statement": "对正整数 $k$，记 $\\mathcal D_k$ 为所有 $k$-强连通有向图组成的图族。若一个有向图不含属于 $\\mathcal D_k$ 的子图，且加入任意一条缺失的弧后都出现这样的子图，则称它为 $\\mathcal D_k$-饱和有向图。记 $\\operatorname{ex}(n,\\mathcal D_k)$ 为所有 $n$ 顶点的 $\\mathcal D_k$-饱和有向图中所能达到的最大弧数。\n\n是否对每个正整数 $k$ 都存在阈值 $N=N(k)\\in\\mathbb N$，使得每个满足 $n\\ge N$ 的 $n\\in\\mathbb N$ 都满足以下精确等式？\n\n$$\\operatorname{ex}(n,\\mathcal D_k)=\\frac{3}{2}\\left(k-\\frac{4}{3}\\right)(n-k+1)+\\binom{n}{2}.$$",
+      "title": "Wang–Tian 猜想 1（强连通有向图族的饱和极值公式）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062433-82F3-wang-tian-2026-strong-saturation-exact-formula",
+  "review_scope": {
+    "boundary_cases": "Small complete hosts with n ≤ k satisfy saturation. A singleton remainder qualifies for separation. The null subdigraph is excluded from positive connectivity. At k = 1 the paper identifies saturated hosts as acyclic tournaments.",
+    "correspondence": {
+      "conclusion": "Cast ex(n,D_k) and C(n,2) into ℚ and assert ex(n,D_k) = (3/2)(k−4/3)(n−k+1)+C(n,2) with rational subtraction and multiplication.",
+      "correspondence": "Label the n vertices by Fin n. Under the induced relabelling on arcs, subdigraphs, paths and separators, the incidence data and every relevant cardinality are preserved.",
+      "definitions": "The model uses finite strict digraphs with arbitrary vertex and arc subsets for subdigraphs, vertex separators for connectivity, all permitted missing arcs for saturation, and an attained maximum over saturated hosts.",
+      "hypotheses": "For each natural k with 1 ≤ k, choose N in ℕ and require the claim for all n in ℕ with N ≤ n. The target places no divisibility condition on n.",
+      "reviewer": "site-review-LEk5Es0ZgwmdYIZHTClQsWCK4HSKIQR_bmR2N9ZF744",
+      "scope": "The target takes the positive-k convention of the abstract and the archive. The construction in §4 starts at k ≥ 2. The later disproof at k = 3 applies to both readings.",
+      "source_statement": "Wang and Tian, arXiv:2605.01269v1, §4, Conjecture 1, p. 13. The abstract, p. 1, and the end of §1, p. 3, give the same displayed equality."
+    },
+    "dependencies": "Frozen Target.lean uses Mathlib finite-set and finite-type constructions with elementary arithmetic. The proof submission separately imports the fixed TrureTuring declaration through the adapter.",
+    "domains": "Natural parameters index finite graph orders and vertex connectivity. Arc sets are finite sets of distinct-endpoint ordered pairs, and the equality is evaluated in ℚ.",
+    "nonvacuity": "The separators are nonempty as a family for each nonempty subdigraph, and the saturated host family is nonempty at every order. The certified extrema record attainment and the relevant universal bound.",
+    "preparer": "site-publication-74e3b2f561517cac4a62cd710d0279da9b4a3ef7",
+    "reviewer": "site-review-LEk5Es0ZgwmdYIZHTClQsWCK4HSKIQR_bmR2N9ZF744",
+    "source_sha256": "07fc5fcc8e6f88c69ea2ee0183a6422258697c70b903d50cec592711658abbf3",
+    "target_digest": "a26c7a47a053694ad0b00a7f9f58c79a0f2b7a6c0dba0e35b4bb218d66c1afdc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Qinglin Wang",
+      "Yingzhi Tian"
+    ],
+    "locator": "§4, Conjecture 1, printed and PDF p. 13 (“For sufficiently large n”). Restated in the abstract (p. 1) and at the close of §1 (p. 3).",
+    "path": "README.md",
+    "prior_credit": "Wang and Tian posed Conjecture 1. Their Lemma 2.1 identifies the saturated digraphs at k = 1 as acyclic tournaments. In the construction range k ≥ 2, Theorem 4.2 gives a saturated family attaining the proposed expression at multiples of k − 1, and Theorem 4.4 gives an upper bound on the extremum. TrureTuring later formalized a refutation of the full printed equality at k = 3 using arbitrarily large odd orders.",
+    "revision": "74e3b2f561517cac4a62cd710d0279da9b4a3ef7",
+    "sha256": "07fc5fcc8e6f88c69ea2ee0183a6422258697c70b903d50cec592711658abbf3"
+  },
+  "source_digest": "07fc5fcc8e6f88c69ea2ee0183a6422258697c70b903d50cec592711658abbf3",
+  "sources": {
+    "README.md": {
+      "sha256": "07fc5fcc8e6f88c69ea2ee0183a6422258697c70b903d50cec592711658abbf3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Max\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Tactic.Linarith\n\n/-- An ordered pair with distinct endpoints. Opposite arcs are independent. -/\nabbrev WangTianTarget.Arc (n : ℕ) := {p : Fin n × Fin n // p.1 ≠ p.2}\n\n/-- A vertex subset and an arbitrary arc subset, retaining isolated vertices. -/\nstructure WangTianTarget.Digraph (n : ℕ) where\n  vertices : Finset (Fin n)\n  arcs : Finset (WangTianTarget.Arc n)\n  endpoints : ∀ e ∈ arcs, e.val.1 ∈ vertices ∧ e.val.2 ∈ vertices\n\ndef WangTianTarget.Digraph.Adj {n : ℕ} (H : WangTianTarget.Digraph n) (a b : Fin n) : Prop :=\n  ∃ e ∈ H.arcs, e.val = (a, b)\n\n/-- The list starts at a, ends at b, has no repeated vertices and uses directed arcs. -/\ndef WangTianTarget.Digraph.Dipath {n : ℕ} (H : WangTianTarget.Digraph n) (a b : Fin n) : Prop :=\n  ∃ l : List (Fin n), (a :: l).Nodup ∧\n    (∀ v ∈ a :: l, v ∈ H.vertices) ∧ List.IsChain H.Adj (a :: l) ∧\n    (a :: l).getLast (List.cons_ne_nil _ _) = b\n\ndef WangTianTarget.Digraph.Strong {n : ℕ} (H : WangTianTarget.Digraph n) : Prop :=\n  ∀ a ∈ H.vertices, ∀ b ∈ H.vertices, a ≠ b → H.Dipath a b\n\ndef WangTianTarget.Digraph.delete {n : ℕ} (H : WangTianTarget.Digraph n) (S : Finset (Fin n)) : WangTianTarget.Digraph n where\n  vertices := H.vertices \\ S\n  arcs := H.arcs.filter (fun e => e.val.1 ∉ S ∧ e.val.2 ∉ S)\n  endpoints := by\n    intro e he\n    obtain ⟨he, ha, hb⟩ := Finset.mem_filter.mp he\n    exact ⟨Finset.mem_sdiff.mpr ⟨(H.endpoints e he).1, ha⟩,\n      Finset.mem_sdiff.mpr ⟨(H.endpoints e he).2, hb⟩⟩\n\n/-- Trivial means exactly one vertex, even though pairwise reachability is then vacuous. -/\ndef WangTianTarget.Digraph.Separator {n : ℕ} (H : WangTianTarget.Digraph n) (S : Finset (Fin n)) : Prop :=\n  S ⊆ H.vertices ∧ (¬ (H.delete S).Strong ∨ (H.delete S).vertices.card = 1)\n\nnoncomputable def WangTianTarget.Digraph.separatorCards {n : ℕ} (H : WangTianTarget.Digraph n) : Finset ℕ := by\n  classical\n  exact ((H.vertices.powerset).filter H.Separator).image Finset.card\n\nprivate theorem WangTianTarget.erase_separator {n : ℕ} (H : WangTianTarget.Digraph n) {u : Fin n}\n    (hu : u ∈ H.vertices) : H.Separator (H.vertices.erase u) := by\n  refine ⟨Finset.erase_subset _ _, Or.inr ?_⟩\n  simp [WangTianTarget.Digraph.delete, Finset.sdiff_erase_self hu]\n\nprivate theorem WangTianTarget.separatorCards_nonempty {n : ℕ} (H : WangTianTarget.Digraph n)\n    (hne : H.vertices.Nonempty) : H.separatorCards.Nonempty := by\n  classical\n  obtain ⟨u, hu⟩ := hne\n  refine ⟨(H.vertices.erase u).card, Finset.mem_image.mpr ⟨_, ?_, rfl⟩⟩\n  exact Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (Finset.erase_subset _ _),\n    WangTianTarget.erase_separator H hu⟩\n\n/-- The actual minimum separator size, with attainment and domination retained. -/\nnoncomputable def WangTianTarget.Digraph.connectivity {n : ℕ} (H : WangTianTarget.Digraph n) (hne : H.vertices.Nonempty) :\n    {m : ℕ // (∃ S, H.Separator S ∧ S.card = m) ∧\n      ∀ S, H.Separator S → m ≤ S.card} := by\n  classical\n  let m := H.separatorCards.min' (WangTianTarget.separatorCards_nonempty H hne)\n  refine ⟨m, ?_, ?_⟩\n  · obtain ⟨S, hS, hm⟩ := Finset.mem_image.mp\n      (Finset.min'_mem H.separatorCards (WangTianTarget.separatorCards_nonempty H hne))\n    exact ⟨S, (Finset.mem_filter.mp hS).2, hm⟩\n  · intro S hS\n    apply Finset.min'_le\n    exact Finset.mem_image.mpr ⟨S,\n      Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr hS.1, hS⟩, rfl⟩\n\n/-- Positive strong connectivity requires a nonempty vertex set. -/\ndef WangTianTarget.KStrong {n : ℕ} (k : ℕ) (H : WangTianTarget.Digraph n) : Prop :=\n  ∃ hne : H.vertices.Nonempty, k ≤ (H.connectivity hne).val\n\nprivate theorem WangTianTarget.kstrong_order {n k : ℕ} (H : WangTianTarget.Digraph n) (h : WangTianTarget.KStrong k H) :\n    k + 1 ≤ H.vertices.card := by\n  obtain ⟨hne, hk⟩ := h\n  let u := Classical.choose hne\n  have hu : u ∈ H.vertices := Classical.choose_spec hne\n  have hm := (H.connectivity hne).property.2 _ (WangTianTarget.erase_separator H hu)\n  have hc := Finset.card_erase_lt_of_mem hu\n  omega\n\n/-- Subgraphs range independently over vertex subsets and arc subsets. -/\ndef WangTianTarget.Forbidden {n : ℕ} (k : ℕ) (A : Finset (WangTianTarget.Arc n)) : Prop :=\n  ∃ H : WangTianTarget.Digraph n, H.arcs ⊆ A ∧ WangTianTarget.KStrong k H\n\ndef WangTianTarget.Free {n : ℕ} (k : ℕ) (A : Finset (WangTianTarget.Arc n)) : Prop := ¬ WangTianTarget.Forbidden k A\n\ndef WangTianTarget.Saturated {n : ℕ} (k : ℕ) (A : Finset (WangTianTarget.Arc n)) : Prop :=\n  WangTianTarget.Free k A ∧ ∀ e : WangTianTarget.Arc n, e ∉ A → WangTianTarget.Forbidden k (insert e A)\n\nprivate theorem WangTianTarget.free_small {n k : ℕ} (hn : n ≤ k) (A : Finset (WangTianTarget.Arc n)) :\n    WangTianTarget.Free k A := by\n  rintro ⟨H, _, hH⟩\n  have hs := WangTianTarget.kstrong_order H hH\n  have hc : H.vertices.card ≤ n := by\n    simpa using Finset.card_le_univ H.vertices\n  omega\n\nprivate theorem WangTianTarget.empty_free {n k : ℕ} (hk : 1 ≤ k) : WangTianTarget.Free k (∅ : Finset (WangTianTarget.Arc n)) := by\n  classical\n  rintro ⟨H, hA, hK⟩\n  have hArc : H.arcs = ∅ := Finset.subset_empty.mp hA\n  obtain ⟨hne, hK⟩ := hK\n  have horder := WangTianTarget.kstrong_order H ⟨hne, hK⟩\n  obtain ⟨a, ha, b, hb, hab⟩ := Finset.one_lt_card.mp (by omega : 1 < H.vertices.card)\n  have hsep : H.Separator ∅ := by\n    refine ⟨Finset.empty_subset _, Or.inl ?_⟩\n    intro hs\n    obtain ⟨l, _, _, hchain, hlast⟩ := hs a (by simpa [WangTianTarget.Digraph.delete] using ha)\n      b (by simpa [WangTianTarget.Digraph.delete] using hb) hab\n    have hr := List.relationReflTransGen_of_exists_isChain_cons l hchain hlast\n    have heq : b = a := Relation.reflTransGen_iff_eq (fun v hv => by\n      obtain ⟨e, he, _⟩ := hv\n      simpa [WangTianTarget.Digraph.delete, hArc] using he) |>.mp hr\n    exact hab heq.symm\n  have hm := (H.connectivity hne).property.2 ∅ hsep\n  simp only [Finset.card_empty] at hm\n  omega\n\n/-- A maximum-cardinality free arc set is saturated. Small complete digraphs\nare handled explicitly, including the zero-vertex complete digraph. -/\nprivate theorem WangTianTarget.saturated_exists (k n : ℕ) (hk : 1 ≤ k) :\n    ∃ A : Finset (WangTianTarget.Arc n), WangTianTarget.Saturated k A := by\n  classical\n  by_cases hn : n ≤ k\n  · refine ⟨Finset.univ, WangTianTarget.free_small hn _, ?_⟩\n    intro e he\n    exact False.elim (he (Finset.mem_univ e))\n  let family := (Finset.univ : Finset (WangTianTarget.Arc n)).powerset.filter (WangTianTarget.Free k)\n  have hne : family.Nonempty := by\n    refine ⟨∅, Finset.mem_filter.mpr ⟨?_, WangTianTarget.empty_free hk⟩⟩\n    exact Finset.mem_powerset.mpr (Finset.empty_subset _)\n  obtain ⟨A, hA, hmax⟩ := Finset.exists_max_image family Finset.card hne\n  refine ⟨A, (Finset.mem_filter.mp hA).2, ?_⟩\n  intro e he\n  by_contra hfree\n  have hmem : insert e A ∈ family :=\n    Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (Finset.subset_univ _), hfree⟩\n  have hle := hmax _ hmem\n  rw [Finset.card_insert_of_notMem he] at hle\n  omega\n\nnoncomputable def WangTianTarget.saturatedFamily (k n : ℕ) : Finset (Finset (WangTianTarget.Arc n)) := by\n  classical\n  exact (Finset.univ : Finset (WangTianTarget.Arc n)).powerset.filter (WangTianTarget.Saturated k)\n\nprivate theorem WangTianTarget.saturatedFamily_nonempty (k n : ℕ) (hk : 1 ≤ k) :\n    (WangTianTarget.saturatedFamily k n).Nonempty := by\n  classical\n  obtain ⟨A, hA⟩ := WangTianTarget.saturated_exists k n hk\n  exact ⟨A, Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (Finset.subset_univ _), hA⟩⟩\n\n/-- The maximum comes with a saturating witness and an upper bound for every saturated host. -/\nnoncomputable def WangTianTarget.extremum (k n : ℕ) (hk : 1 ≤ k) :\n    {m : ℕ // (∃ A : Finset (WangTianTarget.Arc n), WangTianTarget.Saturated k A ∧ A.card = m) ∧\n      ∀ B : Finset (WangTianTarget.Arc n), WangTianTarget.Saturated k B → B.card ≤ m} := by\n  classical\n  let counts := (WangTianTarget.saturatedFamily k n).image Finset.card\n  have hne : counts.Nonempty := (WangTianTarget.saturatedFamily_nonempty k n hk).image Finset.card\n  refine ⟨counts.max' hne, ?_, ?_⟩\n  · obtain ⟨A, hA, hcard⟩ := Finset.mem_image.mp (counts.max'_mem hne)\n    exact ⟨A, (Finset.mem_filter.mp hA).2, hcard⟩\n  · intro B hB\n    apply counts.le_max'\n    exact Finset.mem_image.mpr ⟨B,\n      Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (Finset.subset_univ _), hB⟩, rfl⟩\n\n/-- The full unrestricted eventual equality, with every division and subtraction in Q. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (hk : 1 ≤ k), ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ((WangTianTarget.extremum k n hk).val : ℚ) =\n      ((3 : ℚ) / 2) * ((k : ℚ) - (4 : ℚ) / 3) * ((n : ℚ) - (k : ℚ) + 1) +\n        (Nat.choose n 2 : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "a26c7a47a053694ad0b00a7f9f58c79a0f2b7a6c0dba0e35b4bb218d66c1afdc"
+  },
+  "target_id": "proposition"
+}

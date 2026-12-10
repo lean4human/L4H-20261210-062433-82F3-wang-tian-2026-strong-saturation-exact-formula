@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A selected vertex may be isolated. For zero or one host vertices the arc subtype is empty, as required by strictness.",
+      "clause": "strict-digraphs-and-subdigraphs",
+      "conclusion": "Choosing a bijection with Fin n transports endpoints, path lists and deletion sets while preserving vertex and arc counts.",
+      "definitions": "Arc contains an ordered pair of distinct labels. The Finset representation prevents duplicate arcs and keeps reciprocal arcs as two possible elements.",
+      "dependencies": "Fin, product and finite-set operations supply the labelled model. The relabelling correspondence follows at the definition level.",
+      "hypotheses": "Digraph.endpoints requires both ends of every selected arc to lie in the selected vertices, and Forbidden requires the selected arcs to belong to the host.",
+      "nonvacuity": "The empty arc set is available on every Fin n, and a vertex subset together with empty arcs always has an endpoint certificate.",
+      "quantifiers": "For each natural order n, the host uses all labels in Fin n and a subdigraph chooses its own vertex set and arc set.",
+      "scope_and_credit": "These are the finite strict digraph and subdigraph conventions in Wang and Tian §1, p. 2. The formal representation uses labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton has the empty separator and connectivity zero. The empty subdigraph is excluded from positive connectivity, following the fixed model.",
+      "clause": "vertex-strong-connectivity",
+      "conclusion": "The witness and lower bound in connectivity identify the actual minimum separator size. KStrong compares that value with k.",
+      "definitions": "Dipath uses a list of distinct vertices following directed adjacency. Separator deletes vertices and incident arcs and tests for failed strength or a singleton.",
+      "dependencies": "Target lines 18–74 use vertex deletion, powerset, filtering and the finite-set minimum, with no dependence on extremal estimates.",
+      "hypotheses": "The separator is a subset of the current vertices. KStrong requires a nonempty digraph and the attained minimum separator size to be at least k.",
+      "nonvacuity": "For a nonempty digraph choose a vertex and delete all the others to obtain a singleton separator. The finite separator-size set then has a minimum.",
+      "quantifiers": "Strong quantifies over ordered pairs of distinct vertices, so both directional reachability conditions of the paper follow by swapping the pair.",
+      "scope_and_credit": "Wang and Tian §1, p. 3 use vertex separators. The archived Lean model specifies the empty-domain convention for null connectivity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n ≤ k no forbidden graph fits because positive k-strong graphs have at least k+1 vertices. The complete host is then saturated.",
+      "clause": "saturation",
+      "conclusion": "The two conjuncts express absence of a forbidden subdigraph before insertion and presence of one after every eligible insertion.",
+      "definitions": "Forbidden is an existential arbitrary subdigraph with arc subset of the host and KStrong k. Free is its negation.",
+      "dependencies": "Forbidden uses KStrong and the digraph record. The existence argument uses finite arc powersets and cardinality of insertion.",
+      "hypotheses": "A new arc has distinct endpoints in Fin n and is absent from the current finite arc set. Insertion keeps the same host vertex set.",
+      "nonvacuity": "The complete host handles small orders. At larger orders a largest free arc set exists and inserting an allowed missing arc would increase its cardinality.",
+      "quantifiers": "Free forbids every witness subdigraph. Saturated quantifies over every allowed ordered arc missing from the host and requires a witness after insertion.",
+      "scope_and_credit": "The quantification follows the abstract and §1, p. 3 of Wang and Tian, with their small-complete-host convention from §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n ≤ k the full arc set supplies the complete saturated host. At n = 0 that arc set is empty.",
+      "clause": "attained-extremal-arc-count",
+      "conclusion": "The existence and domination certificates characterize ex(n,D_k) uniquely as a maximum even if several hosts attain it.",
+      "definitions": "Extremum is an attained maximum of natural arc cardinalities over the family of saturated subsets of the full strict arc set.",
+      "dependencies": "The finite-set maximum depends on saturated_exists and saturatedFamily_nonempty in Target lines 123–154. No conjecture is used for either certificate.",
+      "hypotheses": "The proof of nonemptiness uses 1 ≤ k, and the order n is fixed by the ambient Fin n of each host.",
+      "nonvacuity": "A maximum-cardinality free arc set gives a saturated host for larger orders, so the finite saturated family has a nonempty image of arc counts.",
+      "quantifiers": "The definition fixes k and n, provides one saturated host attaining the stated number and bounds the arc count of every saturated host.",
+      "scope_and_credit": "Wang and Tian define ex as the maximum in §1, p. 3. Theorem 3.9 on pp. 10–11 computes the separate saturation minimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The boundary n = N is included. A larger threshold absorbs any finite lower bound on order, including the starting order in Definition 4.1.",
+      "clause": "eventual-quantifiers",
+      "conclusion": "The registered proposition asserts exact equality at every order in the tail. A disproof must refute this whole proposition.",
+      "definitions": "The predicate at n uses the certified extremum for k and n. N is the lower threshold for the range of orders.",
+      "dependencies": "The statement invokes the certified extremum and casts natural counts to rationals. The later refutation is independent of the target definition.",
+      "hypotheses": "The only explicit restrictions are 1 ≤ k and the tail condition N ≤ n. The natural order is allowed to run through every residue class.",
+      "nonvacuity": "For every natural threshold the tail includes the threshold and arbitrarily larger natural orders. The certified maximum exists throughout the tail.",
+      "quantifiers": "The Lean binders give every positive k, then one threshold N depending on k, then every natural n with N ≤ n.",
+      "scope_and_credit": "The positive-k range follows the abstract and fixed archive. §4, pp. 12–13 motivates the conjecture for k ≥ 2, and the fixed refutation uses k = 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the printed correction term is −n/2, while Lemma 2.1 and p. 11 give the true maximum C(n,2).",
+      "clause": "printed-rational-equality",
+      "conclusion": "The positive equality has the same operator, factors 3/2, k−4/3 and n−k+1, and the same additive binomial term as the p. 13 display.",
+      "definitions": "The left side casts the maximum to ℚ. Nat.choose n 2 supplies the binomial term, which is also cast to ℚ.",
+      "dependencies": "The comparison uses rational arithmetic and the certified maximum. Theorem 4.2 supplies context for the formula and is unnecessary for defining it.",
+      "hypotheses": "The coefficients 3/2 and 4/3 and the two subtractions are rational. The binomial term is formed at natural degree two.",
+      "nonvacuity": "The left side is the cast of an attained cardinality at every n, with the term Nat.choose n 2 defined throughout ℕ.",
+      "quantifiers": "The equality is inside the universal tail condition, for the given positive k and every n beyond its threshold.",
+      "scope_and_credit": "The equality belongs to Wang and Tian, Conjecture 1, p. 13. The fixed TrureTuring result is a later disproof at k = 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 3 the fixed counterexample orders are odd and unbounded. Such orders also lie in the eventual construction range.",
+      "clause": "unrestricted-rational-interpretation",
+      "conclusion": "The equality compares a natural count cast to ℚ with a rational expression whose value can be nonintegral at allowed orders.",
+      "definitions": "The casts of k and n precede subtraction. The exact rational interpretation preserves nonintegral values of the printed expression.",
+      "dependencies": "The integer nature of the arc count comes from Finset.card. The frozen statement requires only elementary rational arithmetic and the certified maximum.",
+      "hypotheses": "The target has no rounding operation or divisibility premise. The construction in Theorem 4.2 has a separately stated equality condition.",
+      "nonvacuity": "For any proposed N the upstream declaration uses n = 2N+5, which meets the threshold. The extremum at that order is defined and attained.",
+      "quantifiers": "Every n satisfying N ≤ n is in scope, including nonmultiples of k−1 and odd n when k = 3.",
+      "scope_and_credit": "The unrestricted equality is printed by Wang and Tian on p. 13. The divisible-order construction and its possible optimality have their own scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ae78fb090b8939a1f5dde41616cdb23aba6d232199bb6b8e7e2ef612db9f39f2",
+  "repository": "lean4human/L4H-20261210-062433-82F3-wang-tian-2026-strong-saturation-exact-formula",
+  "reviewer_operation": "site-review-LEk5Es0ZgwmdYIZHTClQsWCK4HSKIQR_bmR2N9ZF744",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the strict digraph model, arbitrary subdigraphs, vertex-strong connectivity, saturation, the attained maximum, all eventual quantifiers and the exact printed equality. The p. 1 positive-k convention and the k ≥ 2 scope of the §4 construction are recorded alongside the separate k = 1 result and the later fixed disproof.",
+  "source_digest": "07fc5fcc8e6f88c69ea2ee0183a6422258697c70b903d50cec592711658abbf3",
+  "target_id": "proposition"
+}
