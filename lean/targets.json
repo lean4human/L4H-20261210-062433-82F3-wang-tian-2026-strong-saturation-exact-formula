@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062433-82F3-wang-tian-2026-strong-saturation-exact-formula",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $k$, let $\\mathcal D_k$ be the family of $k$-strongly connected digraphs. A digraph is $\\mathcal D_k$-saturated if it contains no member of $\\mathcal D_k$ as a subdigraph and adding any one missing arc creates such a subdigraph. Let $\\operatorname{ex}(n,\\mathcal D_k)$ be the maximum number of arcs attained by an $n$-vertex $\\mathcal D_k$-saturated digraph.\n\nIs it true that for every positive integer $k$ there is a threshold $N=N(k)\\in\\mathbb N$ such that for every $n\\in\\mathbb N$ with $n\\ge N$ the following exact equality holds?\n\n$$\\operatorname{ex}(n,\\mathcal D_k)=\\frac{3}{2}\\left(k-\\frac{4}{3}\\right)(n-k+1)+\\binom{n}{2}.$$",
+          "title": "Wang–Tian Conjecture 1 on the exact saturation extremum for strongly connected digraphs",
+          "value": "The formula proposes an exact maximum arc count. For $k\\ge 2$, the construction in Theorem 4.2 attains its right-hand side whenever $k-1$ divides $n$ in the range of that theorem."
+        },
+        "zh": {
+          "statement": "对正整数 $k$，记 $\\mathcal D_k$ 为所有 $k$-强连通有向图组成的图族。若一个有向图不含属于 $\\mathcal D_k$ 的子图，且加入任意一条缺失的弧后都出现这样的子图，则称它为 $\\mathcal D_k$-饱和有向图。记 $\\operatorname{ex}(n,\\mathcal D_k)$ 为所有 $n$ 顶点的 $\\mathcal D_k$-饱和有向图中所能达到的最大弧数。\n\n是否对每个正整数 $k$ 都存在阈值 $N=N(k)\\in\\mathbb N$，使得每个满足 $n\\ge N$ 的 $n\\in\\mathbb N$ 都满足以下精确等式？\n\n$$\\operatorname{ex}(n,\\mathcal D_k)=\\frac{3}{2}\\left(k-\\frac{4}{3}\\right)(n-k+1)+\\binom{n}{2}.$$",
+          "title": "Wang–Tian 猜想 1（强连通有向图族的饱和极值公式）",
+          "value": "该公式给出最大弧数的猜想值。在定理 4.2 的适用范围内，若 $k\\ge 2$ 且 $k-1$ 整除 $n$，该定理的构造达到等式右端。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Qinglin Wang",
+          "Yingzhi Tian"
+        ],
+        "locator": "§4, Conjecture 1, printed and PDF p. 13 (“For sufficiently large n”). Restated in the abstract (p. 1) and at the close of §1 (p. 3).",
+        "path": "README.md",
+        "prior_credit": "Wang and Tian posed Conjecture 1. Their Lemma 2.1 identifies the saturated digraphs at k = 1 as acyclic tournaments. In the construction range k ≥ 2, Theorem 4.2 gives a saturated family attaining the proposed expression at multiples of k − 1, and Theorem 4.4 gives an upper bound on the extremum. TrureTuring later formalized a refutation of the full printed equality at k = 3 using arbitrarily large odd orders.",
+        "revision": "74e3b2f561517cac4a62cd710d0279da9b4a3ef7",
+        "sha256": "07fc5fcc8e6f88c69ea2ee0183a6422258697c70b903d50cec592711658abbf3"
+      },
+      "state": "preparing",
+      "target_digest": "a26c7a47a053694ad0b00a7f9f58c79a0f2b7a6c0dba0e35b4bb218d66c1afdc"
+    }
+  }
 }
