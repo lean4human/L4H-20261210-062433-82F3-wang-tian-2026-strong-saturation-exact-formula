@@ -24,6 +24,30 @@
           "value": "该公式给出最大弧数的猜想值。在定理 4.2 的适用范围内，若 $k\\ge 2$ 且 $k-1$ 整除 $n$，该定理的构造达到等式右端。"
         }
       },
+      "review": {
+        "boundary_cases": "Small complete hosts with n ≤ k satisfy saturation. A singleton remainder qualifies for separation. The null subdigraph is excluded from positive connectivity. At k = 1 the paper identifies saturated hosts as acyclic tournaments.",
+        "correspondence": {
+          "conclusion": "Cast ex(n,D_k) and C(n,2) into ℚ and assert ex(n,D_k) = (3/2)(k−4/3)(n−k+1)+C(n,2) with rational subtraction and multiplication.",
+          "correspondence": "Label the n vertices by Fin n. Under the induced relabelling on arcs, subdigraphs, paths and separators, the incidence data and every relevant cardinality are preserved.",
+          "definitions": "The model uses finite strict digraphs with arbitrary vertex and arc subsets for subdigraphs, vertex separators for connectivity, all permitted missing arcs for saturation, and an attained maximum over saturated hosts.",
+          "hypotheses": "For each natural k with 1 ≤ k, choose N in ℕ and require the claim for all n in ℕ with N ≤ n. The target places no divisibility condition on n.",
+          "reviewer": "site-review-LEk5Es0ZgwmdYIZHTClQsWCK4HSKIQR_bmR2N9ZF744",
+          "scope": "The target takes the positive-k convention of the abstract and the archive. The construction in §4 starts at k ≥ 2. The later disproof at k = 3 applies to both readings.",
+          "source_statement": "Wang and Tian, arXiv:2605.01269v1, §4, Conjecture 1, p. 13. The abstract, p. 1, and the end of §1, p. 3, give the same displayed equality."
+        },
+        "dependencies": "Frozen Target.lean uses Mathlib finite-set and finite-type constructions with elementary arithmetic. The proof submission separately imports the fixed TrureTuring declaration through the adapter.",
+        "domains": "Natural parameters index finite graph orders and vertex connectivity. Arc sets are finite sets of distinct-endpoint ordered pairs, and the equality is evaluated in ℚ.",
+        "evidence": {
+          "audit_sha256": "d32dae1aa15d5c9c519ae71e8fad4b4cdc0ced26fea8c3784c5bd2fc670a8185",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ae78fb090b8939a1f5dde41616cdb23aba6d232199bb6b8e7e2ef612db9f39f2"
+        },
+        "nonvacuity": "The separators are nonempty as a family for each nonempty subdigraph, and the saturated host family is nonempty at every order. The certified extrema record attainment and the relevant universal bound.",
+        "preparer": "site-publication-74e3b2f561517cac4a62cd710d0279da9b4a3ef7",
+        "reviewer": "site-review-LEk5Es0ZgwmdYIZHTClQsWCK4HSKIQR_bmR2N9ZF744",
+        "source_sha256": "07fc5fcc8e6f88c69ea2ee0183a6422258697c70b903d50cec592711658abbf3",
+        "target_digest": "a26c7a47a053694ad0b00a7f9f58c79a0f2b7a6c0dba0e35b4bb218d66c1afdc"
+      },
       "source": {
         "authors": [
           "Qinglin Wang",
@@ -35,7 +59,7 @@
         "revision": "74e3b2f561517cac4a62cd710d0279da9b4a3ef7",
         "sha256": "07fc5fcc8e6f88c69ea2ee0183a6422258697c70b903d50cec592711658abbf3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a26c7a47a053694ad0b00a7f9f58c79a0f2b7a6c0dba0e35b4bb218d66c1afdc"
     }
   }
